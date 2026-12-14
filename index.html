@@ -3,37 +3,61 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Manager App</title>
+<title>MANAGER APP</title>
 <script src="https://cdn.tailwindcss.com"></script>
+<style>
+body{background:#fdeaff;font-family:sans-serif}
+.card{background:linear-gradient(135deg,#2e1a6b,#6d28d9);border-radius:28px}
+.tab.active{color:#ff6ec7}
+.page{display:none}.page.active{display:block}
+</style>
 </head>
-<body class="bg-gray-100 min-h-screen p-4">
-<div class="max-w-4xl mx-auto">
-<h1 class="text-3xl font-bold mb-1">Manager App</h1>
-<p class="text-gray-500 mb-6">Kelola tim & tugas harian</p>
-<div class="grid grid-cols-3 gap-3 mb-6">
-<div class="bg-white p-4 rounded-xl shadow"><p class="text-sm text-gray-500">Total Tugas</p><p id="total" class="text-2xl font-bold">0</p></div>
-<div class="bg-white p-4 rounded-xl shadow"><p class="text-sm text-gray-500">Selesai</p><p id="done" class="text-2xl font-bold text-green-600">0</p></div>
-<div class="bg-white p-4 rounded-xl shadow"><p class="text-sm text-gray-500">Belum</p><p id="todo" class="text-2xl font-bold text-orange-500">0</p></div>
+<body>
+<div class="max-w-[420px] mx-auto min-h-screen bg-white border-x-2 border-pink-200 relative pb-28 overflow-hidden">
+<!-- HEADER -->
+<div class="bg-[#241a5e] text-white px-5 pt-4 pb-6 rounded-b-[30px] flex justify-between items-center">
+<b class="text-xl tracking-wide">MANAGER APP</b>
+<div class="flex items-center gap-1"><div class="w-10 h-10 rounded-full bg-pink-300 overflow-hidden border-2 border-white flex items-center justify-center text-2xl">👩‍💼</div><span>⌄</span></div>
 </div>
-<div class="bg-white p-4 rounded-xl shadow mb-4 flex gap-2">
-<input id="input" placeholder="Tambah tugas baru..." class="flex-1 border rounded-lg px-3 py-2 outline-none">
-<button onclick="add()" class="bg-black text-white px-4 py-2 rounded-lg">Tambah</button>
+<!-- HOME -->
+<div id="home" class="page active px-4 pt-4">
+<h1 class="text-[32px] leading-none font-extrabold text-[#241a5e]">Halo, Bestie! ✨</h1>
+<p class="text-gray-600 mt-2">Siap ngonten & kelola outlet hari ini? 🚀💜</p>
+<div class="flex justify-between mt-5 text-center text-[11px] font-bold">
+<div><div class="w-[58px] h-[58px] mx-auto rounded-full bg-gradient-to-br from-pink-300 to-purple-400 flex items-center justify-center text-2xl border-2 border-purple-300">✨</div><p class="mt-1">Kamu ✨</p></div>
+<div><div class="w-[58px] h-[58px] mx-auto rounded-full bg-gradient-to-br from-blue-300 to-purple-300 flex items-center justify-center text-2xl border-2 border-blue-300">👥</div><p class="mt-1">Tim Outlet 👥</p></div>
+<div><div class="w-[58px] h-[58px] mx-auto rounded-full bg-gradient-to-br from-orange-200 to-purple-300 flex items-center justify-center text-2xl border-2 border-orange-200">💼</div><p class="mt-1">Owner 💼</p></div>
+<div><div class="w-[58px] h-[58px] mx-auto rounded-full bg-gradient-to-br from-green-200 to-purple-300 flex items-center justify-center text-2xl border-2 border-green-200">📦</div><p class="mt-1">Supplier 📦</p></div>
+<div><div class="w-[58px] h-[58px] mx-auto rounded-full bg-gradient-to-br from-purple-300 to-pink-300 flex items-center justify-center text-2xl border-2 border-purple-300">💳</div><p class="mt-1">Kasir 💵</p></div>
 </div>
-<div id="list" class="space-y-2"></div>
+<div class="space-y-4 mt-6">
+<button onclick="openPage('schedule')" class="card w-full p-4 flex items-center gap-4 text-white text-left"><span class="bg-white w-16 h-16 rounded-full flex items-center justify-center text-3xl shrink-0">📅</span><span class="flex-1"><b class="text-[26px] block leading-none">SCHEDULE</b><span class="text-sm">Absen & izin gampang banget ✨🗓️</span></span><span class="text-3xl">›</span></button>
+<button onclick="openPage('inventory')" class="card w-full p-4 flex items-center gap-4 text-white text-left"><span class="bg-white w-16 h-16 rounded-full flex items-center justify-center text-3xl shrink-0">📋</span><span class="flex-1"><b class="text-[26px] block leading-none">INVENTORY</b><span class="text-sm">Cek stok & barang on point 🔍📦</span></span><span class="text-3xl">›</span></button>
+<button onclick="openPage('report')" class="card w-full p-4 flex items-center gap-4 text-white text-left"><span class="bg-white w-16 h-16 rounded-full flex items-center justify-center text-3xl shrink-0">📊</span><span class="flex-1"><b class="text-[26px] block leading-none">REPORT</b><span class="text-sm">Lihat laporan outlet sekarang 📊💖</span></span><span class="text-3xl">›</span></button>
+<button onclick="openPage('iuran')" class="card w-full p-4 flex items-center gap-4 text-white text-left"><span class="bg-white w-16 h-16 rounded-full flex items-center justify-center text-3xl shrink-0">👛</span><span class="flex-1"><b class="text-[26px] block leading-none">IURAN</b><span class="text-sm">Bayar iuran sat set, no stres 💵💚</span></span><span class="text-3xl">›</span></button>
+<button onclick="openPage('ba')" class="card w-full p-4 flex items-center gap-4 text-white text-left"><span class="bg-white w-16 h-16 rounded-full flex items-center justify-center text-3xl shrink-0">📄</span><span class="flex-1"><b class="text-[26px] block leading-none">BA & APPV FORM</b><span class="text-sm">Urus berita acara & persetujuan ✅📄</span></span><span class="text-3xl">›</span></button>
+</div>
+</div>
+<!-- SUB PAGES -->
+<div id="schedule" class="page px-5 pt-5"><button onclick="back()" class="text-purple-700 font-bold">‹ Kembali</button><h2 class="text-2xl font-extrabold text-[#241a5e] mt-2">SCHEDULE 📅</h2><p class="text-gray-500 text-sm">Absen & izin tim hari ini</p><input id="inS" placeholder="Nama + keterangan, cth: Sinta - Izin" class="w-full border rounded-xl p-3 mt-4"><button onclick="add('listS','inS')" class="w-full bg-[#241a5e] text-white py-3 rounded-xl mt-2 font-bold">+ Tambah Jadwal</button><div id="listS" class="space-y-2 mt-4"></div></div>
+<div id="inventory" class="page px-5 pt-5"><button onclick="back()" class="text-purple-700 font-bold">‹ Kembali</button><h2 class="text-2xl font-extrabold text-[#241a5e] mt-2">INVENTORY 📦</h2><p class="text-gray-500 text-sm">Cek stok & barang</p><input id="inI" placeholder="Nama barang + stok, cth: Cup - 50" class="w-full border rounded-xl p-3 mt-4"><button onclick="add('listI','inI')" class="w-full bg-[#241a5e] text-white py-3 rounded-xl mt-2 font-bold">+ Tambah Barang</button><div id="listI" class="space-y-2 mt-4"></div></div>
+<div id="report" class="page px-5 pt-5"><button onclick="back()" class="text-purple-700 font-bold">‹ Kembali</button><h2 class="text-2xl font-extrabold text-[#241a5e] mt-2">REPORT 📊</h2><div class="grid grid-cols-2 gap-3 mt-4"><div class="bg-purple-100 p-4 rounded-2xl"><p class="text-sm">Omzet Hari Ini</p><b class="text-xl">Rp 1.250.000</b></div><div class="bg-pink-100 p-4 rounded-2xl"><p class="text-sm">Transaksi</p><b class="text-xl">48x</b></div></div><p class="mt-4 bg-green-100 p-3 rounded-xl">✅ Outlet berjalan lancar hari ini!</p></div>
+<div id="iuran" class="page px-5 pt-5"><button onclick="back()" class="text-purple-700 font-bold">‹ Kembali</button><h2 class="text-2xl font-extrabold text-[#241a5e] mt-2">IURAN 💵</h2><p class="text-gray-500 text-sm">Bayar iuran sat set</p><input id="inU" placeholder="Nama + nominal, cth: Sinta - 50k" class="w-full border rounded-xl p-3 mt-4"><button onclick="add('listU','inU')" class="w-full bg-[#241a5e] text-white py-3 rounded-xl mt-2 font-bold">+ Catat Iuran</button><div id="listU" class="space-y-2 mt-4"></div></div>
+<div id="ba" class="page px-5 pt-5"><button onclick="back()" class="text-purple-700 font-bold">‹ Kembali</button><h2 class="text-2xl font-extrabold text-[#241a5e] mt-2">BA & APPV FORM 📄</h2><p class="text-gray-500 text-sm">Berita acara & persetujuan</p><input id="inB" placeholder="Judul BA, cth: BA Serah Terima" class="w-full border rounded-xl p-3 mt-4"><button onclick="add('listB','inB')" class="w-full bg-[#241a5e] text-white py-3 rounded-xl mt-2 font-bold">+ Buat Form</button><div id="listB" class="space-y-2 mt-4"></div></div>
+<!-- BOTTOM NAV -->
+<div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[420px] bg-[#241a5e] rounded-t-[30px] px-6 pt-2 pb-4 flex justify-between items-end text-white text-[11px] text-center">
+<button onclick="showTab('home',this)" class="tab">👥<br>Users</button>
+<button onclick="showTab('home',this)" class="tab">💬<br>Inbox</button>
+<button onclick="showTab('home',this)" class="tab active -mt-10"><span class="bg-gradient-to-br from-pink-400 to-purple-500 w-14 h-14 rounded-full flex items-center justify-center text-3xl border-4 border-[#fdeaff]">+</span><br><b class="text-pink-300">Home ✨</b></button>
+<button onclick="openPage('report')" class="tab">📈<br>Stats</button>
+<button onclick="showTab('home',this)" class="tab">👤<br>Profile</button>
+</div>
 </div>
 <script>
-let tasks = JSON.parse(localStorage.getItem('tasks') || '[]');
-function render(){
-document.getElementById('total').innerText = tasks.length;
-document.getElementById('done').innerText = tasks.filter(t=>t.done).length;
-document.getElementById('todo').innerText = tasks.filter(t=>!t.done).length;
-document.getElementById('list').innerHTML = tasks.map((t,i)=>`<div class="bg-white p-3 rounded-xl shadow flex justify-between items-center"><span class="${t.done?'line-through text-gray-400':''}">${t.text}</span><div class="flex gap-2"><button onclick="toggle(${i})" class="text-sm bg-green-100 text-green-700 px-3 py-1 rounded-full">${t.done?'Batal':'Selesai'}</button><button onclick="del(${i})" class="text-sm bg-red-100 text-red-600 px-3 py-1 rounded-full">Hapus</button></div></div>`).join('') || '<p class="text-center text-gray-400">Belum ada tugas</p>';
-localStorage.setItem('tasks', JSON.stringify(tasks));
-}
-function add(){let v=document.getElementById('input').value.trim(); if(!v) return; tasks.push({text:v,done:false}); document.getElementById('input').value=''; render();}
-function toggle(i){tasks[i].done=!tasks[i].done; render();}
-function del(i){tasks.splice(i,1); render();}
-render();
+function openPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function back(){openPage('home')}
+function showTab(id,el){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));if(el)el.classList.add('active');openPage(id)}
+function add(listId,inputId){let v=document.getElementById(inputId).value.trim();if(!v)return;let d=document.createElement('div');d.className='bg-white border p-3 rounded-xl shadow flex justify-between';d.innerHTML='<span>'+v+'</span><button onclick="this.parentElement.remove()" class="text-red-500 font-bold">Hapus</button>';document.getElementById(listId).appendChild(d);document.getElementById(inputId).value=''}
 </script>
 </body>
 </html>
