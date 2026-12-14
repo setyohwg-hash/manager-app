@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manager App</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-4">
+<div class="max-w-4xl mx-auto">
+<h1 class="text-3xl font-bold mb-1">Manager App</h1>
+<p class="text-gray-500 mb-6">Kelola tim & tugas harian</p>
+<div class="grid grid-cols-3 gap-3 mb-6">
+<div class="bg-white p-4 rounded-xl shadow"><p class="text-sm text-gray-500">Total Tugas</p><p id="total" class="text-2xl font-bold">0</p></div>
+<div class="bg-white p-4 rounded-xl shadow"><p class="text-sm text-gray-500">Selesai</p><p id="done" class="text-2xl font-bold text-green-600">0</p></div>
+<div class="bg-white p-4 rounded-xl shadow"><p class="text-sm text-gray-500">Belum</p><p id="todo" class="text-2xl font-bold text-orange-500">0</p></div>
+</div>
+<div class="bg-white p-4 rounded-xl shadow mb-4 flex gap-2">
+<input id="input" placeholder="Tambah tugas baru..." class="flex-1 border rounded-lg px-3 py-2 outline-none">
+<button onclick="add()" class="bg-black text-white px-4 py-2 rounded-lg">Tambah</button>
+</div>
+<div id="list" class="space-y-2"></div>
+</div>
+<script>
+let tasks = JSON.parse(localStorage.getItem('tasks') || '[]');
+function render(){
+document.getElementById('total').innerText = tasks.length;
+document.getElementById('done').innerText = tasks.filter(t=>t.done).length;
+document.getElementById('todo').innerText = tasks.filter(t=>!t.done).length;
+document.getElementById('list').innerHTML = tasks.map((t,i)=>`<div class="bg-white p-3 rounded-xl shadow flex justify-between items-center"><span class="${t.done?'line-through text-gray-400':''}">${t.text}</span><div class="flex gap-2"><button onclick="toggle(${i})" class="text-sm bg-green-100 text-green-700 px-3 py-1 rounded-full">${t.done?'Batal':'Selesai'}</button><button onclick="del(${i})" class="text-sm bg-red-100 text-red-600 px-3 py-1 rounded-full">Hapus</button></div></div>`).join('') || '<p class="text-center text-gray-400">Belum ada tugas</p>';
+localStorage.setItem('tasks', JSON.stringify(tasks));
+}
+function add(){let v=document.getElementById('input').value.trim(); if(!v) return; tasks.push({text:v,done:false}); document.getElementById('input').value=''; render();}
+function toggle(i){tasks[i].done=!tasks[i].done; render();}
+function del(i){tasks.splice(i,1); render();}
+render();
+</script>
+</body>
+</html>
