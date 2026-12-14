@@ -7,49 +7,45 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
 body{background:#fdeaff;font-family:sans-serif}
-.card{background:linear-gradient(135deg,#2e1a6b,#6d28d9);border-radius:28px}
-.tab.active{color:#ff6ec7}
+.card{background:linear-gradient(135deg,#2b1a6e,#7c3aed);border-radius:28px;box-shadow:0 10px 20px rgba(124,58,237,.25)}
+.tab{color:#cbd5e1}.tab.active{color:#fff}
 .page{display:none}.page.active{display:block}
 </style>
 </head>
 <body>
-<div class="max-w-[420px] mx-auto min-h-screen bg-white border-x-2 border-pink-200 relative pb-40 overflow-hidden">
-<!-- HEADER -->
-<div class="bg-[#241a5e] text-white px-5 pt-4 pb-6 rounded-b-[30px] flex justify-between items-center">
+<div class="max-w-[420px] mx-auto min-h-screen bg-white border-x-2 border-pink-200 relative overflow-hidden">
+<div class="bg-[#241a5e] text-white px-5 pt-4 pb-6 rounded-b-[28px] flex justify-between items-center">
 <b class="text-xl tracking-wide">MANAGER APP</b>
-<div class="flex items-center gap-1"><div class="w-10 h-10 rounded-full bg-pink-300 overflow-hidden border-2 border-white flex items-center justify-center text-2xl">👩‍💼</div><span>⌄</span></div>
+<div class="flex items-center gap-1"><div class="w-10 h-10 rounded-full bg-pink-200 overflow-hidden border-2 border-white flex items-center justify-center text-2xl">👩‍💼</div><span>⌄</span></div>
 </div>
-<!-- HOME -->
-<div id="home" class="page active px-4 pt-4">
+<div id="home" class="page active px-4 pt-4 pb-40">
 <h1 class="text-[32px] leading-none font-extrabold text-[#241a5e]">Halo, Bestie! ✨</h1>
 <p class="text-gray-600 mt-2">Siap ngonten & kelola outlet hari ini? 🚀💜</p>
 <div class="flex justify-between mt-5 text-center text-[11px] font-bold">
-<div><div class="w-[58px] h-[58px] mx-auto rounded-full bg-gradient-to-br from-pink-300 to-purple-400 flex items-center justify-center text-2xl border-2 border-purple-300">✨</div><p class="mt-1">Kamu ✨</p></div>
-<div><div class="w-[58px] h-[58px] mx-auto rounded-full bg-gradient-to-br from-blue-300 to-purple-300 flex items-center justify-center text-2xl border-2 border-blue-300">👥</div><p class="mt-1">Tim Outlet 👥</p></div>
-<div><div class="w-[58px] h-[58px] mx-auto rounded-full bg-gradient-to-br from-orange-200 to-purple-300 flex items-center justify-center text-2xl border-2 border-orange-200">💼</div><p class="mt-1">Owner 💼</p></div>
-<div><div class="w-[58px] h-[58px] mx-auto rounded-full bg-gradient-to-br from-green-200 to-purple-300 flex items-center justify-center text-2xl border-2 border-green-200">📦</div><p class="mt-1">Supplier 📦</p></div>
-<div><div class="w-[58px] h-[58px] mx-auto rounded-full bg-gradient-to-br from-purple-300 to-pink-300 flex items-center justify-center text-2xl border-2 border-purple-300">💳</div><p class="mt-1">Kasir 💵</p></div>
+<div><div class="w-[58px] h-[58px] mx-auto rounded-full bg-gradient-to-br from-pink-200 to-purple-300 flex items-center justify-center text-2xl">✨</div><p class="mt-1">Kamu ✨</p></div>
+<div><div class="w-[58px] h-[58px] mx-auto rounded-full bg-gradient-to-br from-blue-200 to-purple-200 flex items-center justify-center text-2xl">👥</div><p class="mt-1">Tim Outlet 👥</p></div>
+<div><div class="w-[58px] h-[58px] mx-auto rounded-full bg-gradient-to-br from-orange-100 to-pink-200 flex items-center justify-center text-2xl">💼</div><p class="mt-1">Owner 💼</p></div>
+<div><div class="w-[58px] h-[58px] mx-auto rounded-full bg-gradient-to-br from-green-100 to-blue-100 flex items-center justify-center text-2xl">📦</div><p class="mt-1">Supplier 📦</p></div>
+<div><div class="w-[58px] h-[58px] mx-auto rounded-full bg-gradient-to-br from-purple-200 to-pink-200 flex items-center justify-center text-2xl">💳</div><p class="mt-1">Kasir 💵</p></div>
 </div>
 <div class="space-y-4 mt-6">
-<button onclick="openPage('schedule')" class="card w-full p-4 flex items-center gap-4 text-white text-left"><span class="bg-white w-16 h-16 rounded-full flex items-center justify-center text-3xl shrink-0">📅</span><span class="flex-1"><b class="text-[26px] block leading-none">SCHEDULE</b><span class="text-sm">Absen & izin gampang banget ✨🗓️</span></span><span class="text-3xl">›</span></button>
-<button onclick="openPage('inventory')" class="card w-full p-4 flex items-center gap-4 text-white text-left"><span class="bg-white w-16 h-16 rounded-full flex items-center justify-center text-3xl shrink-0">📋</span><span class="flex-1"><b class="text-[26px] block leading-none">INVENTORY</b><span class="text-sm">Cek stok & barang on point 🔍📦</span></span><span class="text-3xl">›</span></button>
-<button onclick="openPage('report')" class="card w-full p-4 flex items-center gap-4 text-white text-left"><span class="bg-white w-16 h-16 rounded-full flex items-center justify-center text-3xl shrink-0">📊</span><span class="flex-1"><b class="text-[26px] block leading-none">REPORT</b><span class="text-sm">Lihat laporan outlet sekarang 📊💖</span></span><span class="text-3xl">›</span></button>
-<button onclick="openPage('iuran')" class="card w-full p-4 flex items-center gap-4 text-white text-left"><span class="bg-white w-16 h-16 rounded-full flex items-center justify-center text-3xl shrink-0">👛</span><span class="flex-1"><b class="text-[26px] block leading-none">IURAN</b><span class="text-sm">Bayar iuran sat set, no stres 💵💚</span></span><span class="text-3xl">›</span></button>
-<button onclick="openPage('ba')" class="card w-full p-4 flex items-center gap-4 text-white text-left"><span class="bg-white w-16 h-16 rounded-full flex items-center justify-center text-3xl shrink-0">📄</span><span class="flex-1"><b class="text-[26px] block leading-none">BA & APPV FORM</b><span class="text-sm">Urus berita acara & persetujuan ✅📄</span></span><span class="text-3xl">›</span></button>
-<div class="h-28"></div>
+<button onclick="openPage('schedule')" class="card w-full p-4 flex items-center gap-4 text-white text-left"><span class="bg-white w-16 h-16 rounded-full flex items-center justify-center text-3xl shrink-0">📅</span><span class="flex-1"><b class="text-[24px] block leading-none">SCHEDULE</b><span class="text-[13px] opacity-90">Absen & izin gampang banget ✨🗓️</span></span><span class="text-3xl">›</span></button>
+<button onclick="openPage('inventory')" class="card w-full p-4 flex items-center gap-4 text-white text-left"><span class="bg-white w-16 h-16 rounded-full flex items-center justify-center text-3xl shrink-0">📋</span><span class="flex-1"><b class="text-[24px] block leading-none">INVENTORY</b><span class="text-[13px] opacity-90">Cek stok & barang on point 🔍📦</span></span><span class="text-3xl">›</span></button>
+<button onclick="openPage('report')" class="card w-full p-4 flex items-center gap-4 text-white text-left"><span class="bg-white w-16 h-16 rounded-full flex items-center justify-center text-3xl shrink-0">📊</span><span class="flex-1"><b class="text-[24px] block leading-none">REPORT</b><span class="text-[13px] opacity-90">Lihat laporan outlet sekarang 📊💖</span></span><span class="text-3xl">›</span></button>
+<button onclick="openPage('iuran')" class="card w-full p-4 flex items-center gap-4 text-white text-left"><span class="bg-white w-16 h-16 rounded-full flex items-center justify-center text-3xl shrink-0">👛</span><span class="flex-1"><b class="text-[24px] block leading-none">IURAN</b><span class="text-[13px] opacity-90">Bayar iuran sat set, no stres 💵💚</span></span><span class="text-3xl">›</span></button>
+<button onclick="openPage('ba')" class="card w-full p-4 flex items-center gap-4 text-white text-left"><span class="bg-white w-16 h-16 rounded-full flex items-center justify-center text-3xl shrink-0">📄</span><span class="flex-1"><b class="text-[24px] block leading-none">BA & APPV FORM</b><span class="text-[13px] opacity-90">Urus berita acara & persetujuan ✅📄</span></span><span class="text-3xl">›</span></button>
 </div>
+<div class="h-10"></div>
 </div>
-<!-- SUB PAGES -->
-<div id="schedule" class="page px-5 pt-5"><button onclick="back()" class="text-purple-700 font-bold">‹ Kembali</button><h2 class="text-2xl font-extrabold text-[#241a5e] mt-2">SCHEDULE 📅</h2><p class="text-gray-500 text-sm">Absen & izin tim hari ini</p><input id="inS" placeholder="Nama + keterangan, cth: Sinta - Izin" class="w-full border rounded-xl p-3 mt-4"><button onclick="add('listS','inS')" class="w-full bg-[#241a5e] text-white py-3 rounded-xl mt-2 font-bold">+ Tambah Jadwal</button><div id="listS" class="space-y-2 mt-4"></div></div>
-<div id="inventory" class="page px-5 pt-5"><button onclick="back()" class="text-purple-700 font-bold">‹ Kembali</button><h2 class="text-2xl font-extrabold text-[#241a5e] mt-2">INVENTORY 📦</h2><p class="text-gray-500 text-sm">Cek stok & barang</p><input id="inI" placeholder="Nama barang + stok, cth: Cup - 50" class="w-full border rounded-xl p-3 mt-4"><button onclick="add('listI','inI')" class="w-full bg-[#241a5e] text-white py-3 rounded-xl mt-2 font-bold">+ Tambah Barang</button><div id="listI" class="space-y-2 mt-4"></div></div>
-<div id="report" class="page px-5 pt-5"><button onclick="back()" class="text-purple-700 font-bold">‹ Kembali</button><h2 class="text-2xl font-extrabold text-[#241a5e] mt-2">REPORT 📊</h2><div class="grid grid-cols-2 gap-3 mt-4"><div class="bg-purple-100 p-4 rounded-2xl"><p class="text-sm">Omzet Hari Ini</p><b class="text-xl">Rp 1.250.000</b></div><div class="bg-pink-100 p-4 rounded-2xl"><p class="text-sm">Transaksi</p><b class="text-xl">48x</b></div></div><p class="mt-4 bg-green-100 p-3 rounded-xl">✅ Outlet berjalan lancar hari ini!</p></div>
-<div id="iuran" class="page px-5 pt-5"><button onclick="back()" class="text-purple-700 font-bold">‹ Kembali</button><h2 class="text-2xl font-extrabold text-[#241a5e] mt-2">IURAN 💵</h2><p class="text-gray-500 text-sm">Bayar iuran sat set</p><input id="inU" placeholder="Nama + nominal, cth: Sinta - 50k" class="w-full border rounded-xl p-3 mt-4"><button onclick="add('listU','inU')" class="w-full bg-[#241a5e] text-white py-3 rounded-xl mt-2 font-bold">+ Catat Iuran</button><div id="listU" class="space-y-2 mt-4"></div></div>
-<div id="ba" class="page px-5 pt-5"><button onclick="back()" class="text-purple-700 font-bold">‹ Kembali</button><h2 class="text-2xl font-extrabold text-[#241a5e] mt-2">BA & APPV FORM 📄</h2><p class="text-gray-500 text-sm">Berita acara & persetujuan</p><input id="inB" placeholder="Judul BA, cth: BA Serah Terima" class="w-full border rounded-xl p-3 mt-4"><button onclick="add('listB','inB')" class="w-full bg-[#241a5e] text-white py-3 rounded-xl mt-2 font-bold">+ Buat Form</button><div id="listB" class="space-y-2 mt-4"></div></div>
-<!-- BOTTOM NAV -->
-<div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[420px] bg-[#241a5e] rounded-t-[30px] px-6 pt-2 pb-4 flex justify-between items-end text-white text-[11px] text-center">
+<div id="schedule" class="page px-5 pt-5 pb-32"><button onclick="back()" class="text-purple-700 font-bold">‹ Kembali</button><h2 class="text-2xl font-extrabold text-[#241a5e] mt-2">SCHEDULE 📅</h2><input id="inS" placeholder="Nama + keterangan" class="w-full border rounded-xl p-3 mt-4"><button onclick="add('listS','inS')" class="w-full bg-[#241a5e] text-white py-3 rounded-xl mt-2 font-bold">+ Tambah Jadwal</button><div id="listS" class="space-y-2 mt-4"></div></div>
+<div id="inventory" class="page px-5 pt-5 pb-32"><button onclick="back()" class="text-purple-700 font-bold">‹ Kembali</button><h2 class="text-2xl font-extrabold text-[#241a5e] mt-2">INVENTORY 📦</h2><input id="inI" placeholder="Nama barang + stok" class="w-full border rounded-xl p-3 mt-4"><button onclick="add('listI','inI')" class="w-full bg-[#241a5e] text-white py-3 rounded-xl mt-2 font-bold">+ Tambah Barang</button><div id="listI" class="space-y-2 mt-4"></div></div>
+<div id="report" class="page px-5 pt-5 pb-32"><button onclick="back()" class="text-purple-700 font-bold">‹ Kembali</button><h2 class="text-2xl font-extrabold text-[#241a5e] mt-2">REPORT 📊</h2><div class="grid grid-cols-2 gap-3 mt-4"><div class="bg-purple-100 p-4 rounded-2xl"><p class="text-sm">Omzet Hari Ini</p><b class="text-xl">Rp 1.250.000</b></div><div class="bg-pink-100 p-4 rounded-2xl"><p class="text-sm">Transaksi</p><b class="text-xl">48x</b></div></div><p class="mt-4 bg-green-100 p-3 rounded-xl">✅ Outlet berjalan lancar hari ini!</p></div>
+<div id="iuran" class="page px-5 pt-5 pb-32"><button onclick="back()" class="text-purple-700 font-bold">‹ Kembali</button><h2 class="text-2xl font-extrabold text-[#241a5e] mt-2">IURAN 💵</h2><input id="inU" placeholder="Nama + nominal" class="w-full border rounded-xl p-3 mt-4"><button onclick="add('listU','inU')" class="w-full bg-[#241a5e] text-white py-3 rounded-xl mt-2 font-bold">+ Catat Iuran</button><div id="listU" class="space-y-2 mt-4"></div></div>
+<div id="ba" class="page px-5 pt-5 pb-32"><button onclick="back()" class="text-purple-700 font-bold">‹ Kembali</button><h2 class="text-2xl font-extrabold text-[#241a5e] mt-2">BA & APPV FORM 📄</h2><input id="inB" placeholder="Judul BA" class="w-full border rounded-xl p-3 mt-4"><button onclick="add('listB','inB')" class="w-full bg-[#241a5e] text-white py-3 rounded-xl mt-2 font-bold">+ Buat Form</button><div id="listB" class="space-y-2 mt-4"></div></div>
+<div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[420px] bg-[#241a5e] rounded-t-[28px] px-6 pt-3 pb-4 flex justify-between items-start text-white text-[11px] text-center z-50">
 <button onclick="showTab('home',this)" class="tab">👥<br>Users</button>
 <button onclick="showTab('home',this)" class="tab">💬<br>Inbox</button>
-<button onclick="showTab('home',this)" class="tab active -mt-10"><span class="bg-gradient-to-br from-pink-400 to-purple-500 w-14 h-14 rounded-full flex items-center justify-center text-3xl border-4 border-[#fdeaff]">+</span><br><b class="text-pink-300">Home ✨</b></button>
+<button onclick="showTab('home',this)" class="tab active"><span class="bg-gradient-to-br from-pink-400 to-purple-500 w-14 h-14 -mt-8 rounded-full flex items-center justify-center text-3xl border-4 border-[#fdeaff] shadow-lg">+</span><br><b class="text-pink-300">Home ✨</b></button>
 <button onclick="openPage('report')" class="tab">📈<br>Stats</button>
 <button onclick="showTab('home',this)" class="tab">👤<br>Profile</button>
 </div>
