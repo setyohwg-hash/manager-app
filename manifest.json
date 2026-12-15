@@ -7,7 +7,12 @@
   "theme_color": "#2b1a5e",
   "icons": [
     {
-      "src": "https://via.placeholder.com/512x512/2b1a5e/ffffff?text=M",
+      "src": "icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "512-icon.png",
       "sizes": "512x512",
       "type": "image/png"
     }
