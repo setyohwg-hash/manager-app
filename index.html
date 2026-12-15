@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icon.svg">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;background:#f3f0ff;color:#1a1a1a;padding-bottom:90px}
+body{margin:0 auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;background:#f3f0ff;color:#1a1a1a;padding-bottom:90px;max-width:430px;min-height:100vh;box-shadow:0 0 30px rgba(0,0,0,.15)}
 header{background:#241a5e;color:#fff;padding:18px 16px 22px;border-radius:0 0 22px 22px;position:sticky;top:0;z-index:10}
 header h1{margin:0;font-size:22px;letter-spacing:.5px}
 header p{margin:4px 0 0;opacity:.85;font-size:13px}
@@ -33,12 +33,12 @@ label{font-size:13px;font-weight:600;display:block;margin:10px 0 6px}
 .btn2{background:#fff;color:#241a5e;border:1.5px solid #241a5e}
 .row{display:flex;gap:10px}
 .row>*{flex:1}
-.item{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #f0edff}
+.item{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #f0edff;gap:8px}
 .item:last-child{border:0}
-.badge{padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700}
+.badge{padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
 .hadir{background:#d9f9e5;color:#0a7a3a}.izin{background:#fff3cd;color:#8a6d00}.alpa{background:#ffe0e0;color:#c00}
 .small{font-size:12px;opacity:.65}
-.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;display:flex;padding:10px 8px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px rgba(0,0,0,.08);z-index:20}
+.nav{position:fixed;left:50%;transform:translateX(-50%);width:100%;max-width:430px;bottom:0;background:#fff;display:flex;padding:10px 8px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px rgba(0,0,0,.08);z-index:20}
 .nav button{flex:1;border:0;background:transparent;padding:8px 2px;font-size:11px;color:#888;cursor:pointer}
 .nav button.on{color:#241a5e;font-weight:800}
 .nav button span{font-size:20px;display:block}
@@ -49,7 +49,6 @@ label{font-size:13px;font-weight:600;display:block;margin:10px 0 6px}
 <body>
 <header><h1>MANAGER APP 💜</h1><p>Kelola tim, absensi & laporan dalam satu app</p></header>
 <div class="wrap">
-
 <div id="p-home" class="page on">
 <div class="grid">
 <div class="stat"><b id="totKaryawan">0</b><span>Total Karyawan</span></div>
@@ -60,7 +59,6 @@ label{font-size:13px;font-weight:600;display:block;margin:10px 0 6px}
 <div class="card"><h3>📋 Absensi Hari Ini</h3><div id="listHariIni"></div><p class="small" id="emptyHariIni">Belum ada absensi hari ini.</p></div>
 <div class="card"><h3>⚡ Aksi Cepat</h3><div class="row"><button class="btn" onclick="show('absensi')">+ Absensi</button><button class="btn btn2" onclick="show('karyawan')">+ Karyawan</button></div></div>
 </div>
-
 <div id="p-absensi" class="page">
 <div class="card"><h3>✅ Input Absensi</h3>
 <label>Nama Karyawan</label><select id="absNama"></select>
@@ -71,7 +69,6 @@ label{font-size:13px;font-weight:600;display:block;margin:10px 0 6px}
 </div>
 <div class="card"><h3>🕒 Riwayat Absensi</h3><div id="listAbsen"></div></div>
 </div>
-
 <div id="p-karyawan" class="page">
 <div class="card"><h3>👥 Tambah Karyawan</h3>
 <label>Nama Lengkap</label><input id="karNama" placeholder="Contoh: Budi Santoso">
@@ -81,7 +78,6 @@ label{font-size:13px;font-weight:600;display:block;margin:10px 0 6px}
 </div>
 <div class="card"><h3>📇 Daftar Karyawan</h3><div id="listKar"></div></div>
 </div>
-
 <div id="p-laporan" class="page">
 <div class="card"><h3>📊 Laporan</h3>
 <p class="small">Total data tersimpan di HP ini.</p>
@@ -91,7 +87,6 @@ label{font-size:13px;font-weight:600;display:block;margin:10px 0 6px}
 </div>
 <div class="card"><h3>ℹ️ Tentang</h3><p class="small">MANAGER APP v2 - PWA, bisa diinstal, ikon M ungu tanpa logo Google. Data tersimpan aman di HP.</p></div>
 </div>
-
 </div>
 <nav class="nav">
 <button class="on" onclick="show('home',this)"><span>🏠</span>Home</button>
