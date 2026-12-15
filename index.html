@@ -14,111 +14,87 @@
 <link rel="apple-touch-icon" href="icon.svg">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0 auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;background:#f3f0ff;color:#1a1a1a;padding-bottom:90px;max-width:430px;min-height:100vh;box-shadow:0 0 30px rgba(0,0,0,.15)}
-header{background:#241a5e;color:#fff;padding:18px 16px 22px;border-radius:0 0 22px 22px;position:sticky;top:0;z-index:10}
-header h1{margin:0;font-size:22px;letter-spacing:.5px}
-header p{margin:4px 0 0;opacity:.85;font-size:13px}
-.wrap{padding:14px}
-.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 4px 18px rgba(36,26,94,.08);margin-bottom:14px}
-.card h3{margin:0 0 10px;font-size:16px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{background:#f3f0ff;border-radius:14px;padding:14px;text-align:center}
-.stat b{font-size:22px;display:block;color:#241a5e}
-.stat span{font-size:12px;opacity:.7}
-input,select,textarea{width:100%;padding:12px;border:1.5px solid #e5e0ff;border-radius:12px;font-size:14px;outline:none;background:#fbfbff}
-input:focus,select:focus,textarea:focus{border-color:#241a5e}
-label{font-size:13px;font-weight:600;display:block;margin:10px 0 6px}
-.btn{width:100%;padding:13px;border:0;border-radius:13px;background:#241a5e;color:#fff;font-weight:700;font-size:15px;cursor:pointer}
-.btn:active{transform:scale(.98)}
-.btn2{background:#fff;color:#241a5e;border:1.5px solid #241a5e}
-.row{display:flex;gap:10px}
-.row>*{flex:1}
-.item{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #f0edff;gap:8px}
-.item:last-child{border:0}
-.badge{padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
-.hadir{background:#d9f9e5;color:#0a7a3a}.izin{background:#fff3cd;color:#8a6d00}.alpa{background:#ffe0e0;color:#c00}
-.small{font-size:12px;opacity:.65}
-.nav{position:fixed;left:50%;transform:translateX(-50%);width:100%;max-width:430px;bottom:0;background:#fff;display:flex;padding:10px 8px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px rgba(0,0,0,.08);z-index:20}
-.nav button{flex:1;border:0;background:transparent;padding:8px 2px;font-size:11px;color:#888;cursor:pointer}
-.nav button.on{color:#241a5e;font-weight:800}
+body{margin:0 auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;background:#ffeef5;color:#1a1a1a;padding-bottom:110px;max-width:430px;min-height:100vh}
+.top{background:#241a5e;color:#fff;border-radius:0 0 28px 28px;padding:18px 18px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.top h1{margin:0;font-size:24px;letter-spacing:1px;text-align:center;flex:1}
+.avatar{width:48px;height:48px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.wrap{padding:16px}
+.halo h2{margin:8px 0 4px;font-size:32px;color:#241a5e}
+.halo p{margin:0;color:#555;font-size:15px}
+.menu5{display:flex;justify-content:space-between;gap:6px;margin:20px 0 10px;text-align:center}
+.menu5 div{flex:1;cursor:pointer}
+.circle{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto;border:3px solid rgba(255,255,255,.7);box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.c1{background:#f3b8e8}.c2{background:#a8b8f0}.c3{background:#f5b8a0}.c4{background:#9fe8d8}.c5{background:#e8b8f0}
+.menu5 small{font-size:12px;font-weight:700;display:block;margin-top:6px;line-height:1.2}
+.big{background:linear-gradient(135deg,#2b1a6e,#7b2ff7);color:#fff;border-radius:999px;padding:16px;display:flex;align-items:center;gap:14px;margin-bottom:14px;cursor:pointer;box-shadow:0 6px 16px rgba(123,47,247,.25)}
+.big .ic{width:58px;height:58px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
+.big b{font-size:22px;letter-spacing:1px;display:block}
+.big span{font-size:13px;opacity:.9}
+.big .arr{margin-left:auto;font-size:22px}
+.nav{position:fixed;left:50%;transform:translateX(-50%);width:100%;max-width:430px;bottom:12px;background:#241a5e;border-radius:999px;display:flex;align-items:flex-end;padding:10px 8px;z-index:20;color:#aaa}
+.nav button{flex:1;border:0;background:transparent;color:#aaa;font-size:11px;cursor:pointer;padding:6px 2px}
+.nav button.on{color:#fff;font-weight:800}
 .nav button span{font-size:20px;display:block}
+.plus{width:58px;height:58px;background:linear-gradient(135deg,#ff7ad9,#a855f7);border-radius:50%;border:4px solid #ffeef5;color:#fff;font-size:32px;margin-top:-32px;flex:none}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 4px 18px rgba(0,0,0,.06);margin-bottom:14px}
+input,select{width:100%;padding:12px;border:1.5px solid #e5e0ff;border-radius:12px;font-size:14px;outline:none;background:#fbfbff}
+label{font-size:13px;font-weight:600;display:block;margin:10px 0 6px}
+.btn{width:100%;padding:13px;border:0;border-radius:13px;background:#241a5e;color:#fff;font-weight:700;font-size:15px}
 .page{display:none}.page.on{display:block}
-.del{border:0;background:#fff0f0;color:#c00;padding:6px 10px;border-radius:9px;font-weight:700}
+.item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f0edff}
 </style>
 </head>
 <body>
-<header><h1>MANAGER APP 💜</h1><p>Kelola tim, absensi & laporan dalam satu app</p></header>
+<div class="top"><h1>MANAGER APP</h1><div class="avatar">👨‍💼</div></div>
 <div class="wrap">
 <div id="p-home" class="page on">
-<div class="grid">
-<div class="stat"><b id="totKaryawan">0</b><span>Total Karyawan</span></div>
-<div class="stat"><b id="totHadir">0</b><span>Hadir Hari Ini</span></div>
-<div class="stat"><b id="totIzin">0</b><span>Izin / Sakit</span></div>
-<div class="stat"><b id="totAlpa">0</b><span>Alpa</span></div>
+<div class="halo"><h2>Halo, Bestie! ✨</h2><p>Siap ngonten & kelola outlet hari ini? 🚀💜</p></div>
+<div class="menu5">
+<div onclick="show('profil')"><div class="circle c1">✨</div><small>Kamu ✨</small></div>
+<div onclick="show('tim')"><div class="circle c2">👥</div><small>Tim Outlet 👥</small></div>
+<div onclick="show('pemilik')"><div class="circle c3">💼</div><small>Pemilik 💼</small></div>
+<div onclick="show('pemasok')"><div class="circle c4">📦</div><small>Pemasok 📦</small></div>
+<div onclick="show('kasir')"><div class="circle c5">💳</div><small>Kasir 💵</small></div>
 </div>
-<div class="card"><h3>📋 Absensi Hari Ini</h3><div id="listHariIni"></div><p class="small" id="emptyHariIni">Belum ada absensi hari ini.</p></div>
-<div class="card"><h3>⚡ Aksi Cepat</h3><div class="row"><button class="btn" onclick="show('absensi')">+ Absensi</button><button class="btn btn2" onclick="show('karyawan')">+ Karyawan</button></div></div>
+<div class="big" onclick="show('jadwal')"><div class="ic">📅</div><div><b>JADWAL</b><span>Absen & izin gampang banget ✨📅</span></div><div class="arr">›</div></div>
+<div class="big" onclick="show('inventaris')"><div class="ic">📋</div><div><b>INVENTARIS</b><span>Cek stok & barang on point 🔍📦</span></div><div class="arr">›</div></div>
+<div class="big" onclick="show('laporan')"><div class="ic">📊</div><div><b>LAPORAN</b><span>Lihat laporan outlet sekarang 📊💖</span></div><div class="arr">›</div></div>
+<div class="big" onclick="show('iuran')"><div class="ic">💳</div><div><b>IURAN</b><span>Bayar iuran sat set, no stres 💵💚</span></div><div class="arr">›</div></div>
 </div>
-<div id="p-absensi" class="page">
-<div class="card"><h3>✅ Input Absensi</h3>
-<label>Nama Karyawan</label><select id="absNama"></select>
-<label>Tanggal</label><input type="date" id="absTgl">
-<label>Status</label><select id="absStatus"><option>Hadir</option><option>Izin</option><option>Sakit</option><option>Alpa</option></select>
-<label>Catatan</label><input id="absNote" placeholder="Opsional...">
-<br><br><button class="btn" onclick="saveAbsen()">Simpan Absensi</button>
-</div>
-<div class="card"><h3>🕒 Riwayat Absensi</h3><div id="listAbsen"></div></div>
-</div>
-<div id="p-karyawan" class="page">
-<div class="card"><h3>👥 Tambah Karyawan</h3>
-<label>Nama Lengkap</label><input id="karNama" placeholder="Contoh: Budi Santoso">
-<label>Jabatan</label><select id="karJabatan"><option>Staff</option><option>Supervisor</option><option>Admin</option><option>Kasir</option><option>Driver</option><option>Lainnya</option></select>
-<label>No HP</label><input id="karHp" placeholder="08xxxxxxxxxx">
-<br><br><button class="btn" onclick="saveKar()">Simpan Karyawan</button>
-</div>
-<div class="card"><h3>📇 Daftar Karyawan</h3><div id="listKar"></div></div>
-</div>
-<div id="p-laporan" class="page">
-<div class="card"><h3>📊 Laporan</h3>
-<p class="small">Total data tersimpan di HP ini.</p>
-<p><b id="lapKar">0</b> Karyawan &nbsp;•&nbsp; <b id="lapAbs">0</b> Absensi</p>
-<button class="btn btn2" onclick="exportData()">📤 Export / Salin Data</button><br><br>
-<button class="btn" style="background:#c00" onclick="resetAll()">🗑 Hapus Semua Data</button>
-</div>
-<div class="card"><h3>ℹ️ Tentang</h3><p class="small">MANAGER APP v2 - PWA, bisa diinstal, ikon M ungu tanpa logo Google. Data tersimpan aman di HP.</p></div>
-</div>
+<div id="p-jadwal" class="page"><div class="card"><h3>📅 JADWAL - Absensi</h3><label>Nama</label><input id="absNama" placeholder="Nama karyawan"><label>Status</label><select id="absStatus"><option>Hadir</option><option>Izin</option><option>Sakit</option><option>Alpa</option></select><br><br><button class="btn" onclick="saveAbs()">Simpan Absensi</button></div><div class="card"><h3>Riwayat</h3><div id="listAbs"></div></div><button class="btn" style="background:#fff;color:#241a5e;border:1.5px solid #241a5e" onclick="show('home')">← Kembali</button></div>
+<div id="p-inventaris" class="page"><div class="card"><h3>📦 INVENTARIS</h3><label>Nama Barang</label><input id="invNama" placeholder="Contoh: Cup, Sedotan"><label>Stok</label><input id="invStok" type="number" placeholder="0"><br><br><button class="btn" onclick="saveInv()">Simpan Barang</button></div><div class="card"><div id="listInv"></div></div><button class="btn" style="background:#fff;color:#241a5e;border:1.5px solid #241a5e" onclick="show('home')">← Kembali</button></div>
+<div id="p-laporan" class="page"><div class="card"><h3>📊 LAPORAN</h3><p>Total Absensi: <b id="lapAbs">0</b></p><p>Total Barang: <b id="lapInv">0</b></p><button class="btn" onclick="exportData()">📤 Salin Laporan</button></div><button class="btn" style="background:#fff;color:#241a5e;border:1.5px solid #241a5e" onclick="show('home')">← Kembali</button></div>
+<div id="p-iuran" class="page"><div class="card"><h3>💵 IURAN</h3><label>Nama</label><input id="iurNama" placeholder="Nama"><label>Nominal</label><input id="iurNom" type="number" placeholder="50000"><br><br><button class="btn" onclick="saveIur()">Simpan Iuran</button></div><div class="card"><div id="listIur"></div></div><button class="btn" style="background:#fff;color:#241a5e;border:1.5px solid #241a5e" onclick="show('home')">← Kembali</button></div>
+<div id="p-tim" class="page"><div class="card"><h3>👥 Tim Outlet</h3><p class="small">Daftar tim outlet kamu.</p><div id="listTim"></div></div><button class="btn" style="background:#fff;color:#241a5e;border:1.5px solid #241a5e" onclick="show('home')">← Kembali</button></div>
+<div id="p-pemilik" class="page"><div class="card"><h3>💼 Pemilik</h3><p>Info pemilik outlet.</p></div><button class="btn" style="background:#fff;color:#241a5e;border:1.5px solid #241a5e" onclick="show('home')">← Kembali</button></div>
+<div id="p-pemasok" class="page"><div class="card"><h3>📦 Pemasok</h3><p>Daftar pemasok barang.</p></div><button class="btn" style="background:#fff;color:#241a5e;border:1.5px solid #241a5e" onclick="show('home')">← Kembali</button></div>
+<div id="p-kasir" class="page"><div class="card"><h3>💵 Kasir</h3><p>Menu kasir.</p></div><button class="btn" style="background:#fff;color:#241a5e;border:1.5px solid #241a5e" onclick="show('home')">← Kembali</button></div>
+<div id="p-profil" class="page"><div class="card"><h3>👤 Kamu</h3><p>Profil Bestie 💜</p></div><button class="btn" style="background:#fff;color:#241a5e;border:1.5px solid #241a5e" onclick="show('home')">← Kembali</button></div>
+<div id="p-pengguna" class="page"><div class="card"><h3>👥 Pengguna</h3><div id="listTim2"></div></div><button class="btn" style="background:#fff;color:#241a5e;border:1.5px solid #241a5e" onclick="show('home')">← Kembali</button></div>
+<div id="p-pesan" class="page"><div class="card"><h3>💬 Pesan</h3><p>Belum ada pesan baru.</p></div><button class="btn" style="background:#fff;color:#241a5e;border:1.5px solid #241a5e" onclick="show('home')">← Kembali</button></div>
+<div id="p-statistik" class="page"><div class="card"><h3>📈 Statistik</h3><p>Absensi: <b id="statAbs">0</b> • Barang: <b id="statInv">0</b></p></div><button class="btn" style="background:#fff;color:#241a5e;border:1.5px solid #241a5e" onclick="show('home')">← Kembali</button></div>
 </div>
 <nav class="nav">
-<button class="on" onclick="show('home',this)"><span>🏠</span>Home</button>
-<button onclick="show('absensi',this)"><span>✅</span>Absensi</button>
-<button onclick="show('karyawan',this)"><span>👥</span>Karyawan</button>
-<button onclick="show('laporan',this)"><span>📊</span>Laporan</button>
+<button onclick="show('pengguna',this)"><span>👥</span>Pengguna</button>
+<button onclick="show('pesan',this)"><span>💬</span>Pesan</button>
+<button class="plus" onclick="show('home',this)">+</button>
+<button onclick="show('statistik',this)"><span>📈</span>Statistik</button>
+<button onclick="show('profil',this)"><span>👤</span>Profil</button>
 </nav>
 <script>
-let kar=JSON.parse(localStorage.getItem('kar')||'[]');
 let abs=JSON.parse(localStorage.getItem('abs')||'[]');
+let inv=JSON.parse(localStorage.getItem('inv')||'[]');
+let iur=JSON.parse(localStorage.getItem('iur')||'[]');
 function show(p,el){document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));document.getElementById('p-'+p).classList.add('on');if(el){document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));el.classList.add('on');}window.scrollTo(0,0)}
-function saveKar(){let n=document.getElementById('karNama').value.trim();if(!n)return alert('Isi nama dulu bro!');kar.push({n,j:document.getElementById('karJabatan').value,hp:document.getElementById('karHp').value});localStorage.setItem('kar',JSON.stringify(kar));document.getElementById('karNama').value='';document.getElementById('karHp').value='';render();alert('Karyawan ditambah!');}
-function saveAbsen(){let n=document.getElementById('absNama').value;if(!n)return alert('Belum ada karyawan, tambah dulu!');abs.unshift({n,t:document.getElementById('absTgl').value||new Date().toISOString().slice(0,10),s:document.getElementById('absStatus').value,note:document.getElementById('absNote').value});localStorage.setItem('abs',JSON.stringify(abs));document.getElementById('absNote').value='';render();alert('Absensi tersimpan!');}
-function delKar(i){if(confirm('Hapus karyawan ini?')){kar.splice(i,1);localStorage.setItem('kar',JSON.stringify(kar));render();}}
-function delAbs(i){if(confirm('Hapus absensi ini?')){abs.splice(i,1);localStorage.setItem('abs',JSON.stringify(abs));render();}}
-function resetAll(){if(confirm('Hapus SEMUA data?')){localStorage.clear();kar=[];abs=[];render();}}
-function exportData(){let t='MANAGER APP\n\nKARYAWAN:\n'+kar.map((k,i)=>(i+1)+'. '+k.n+' - '+k.j+' - '+k.hp).join('\n')+'\n\nABSENSI:\n'+abs.map(a=>a.t+' | '+a.n+' | '+a.s+' '+(a.note||'')).join('\n');navigator.clipboard.writeText(t).then(()=>alert('Data tersalin! Tinggal paste ke WA / Notes.'));}
+function saveAbs(){let n=document.getElementById('absNama').value.trim();if(!n)return alert('Isi nama dulu!');abs.unshift({n,s:document.getElementById('absStatus').value,d:new Date().toLocaleDateString('id-ID')});localStorage.setItem('abs',JSON.stringify(abs));document.getElementById('absNama').value='';render();alert('Absensi tersimpan!');}
+function saveInv(){let n=document.getElementById('invNama').value.trim();if(!n)return alert('Isi nama barang!');inv.unshift({n,s:document.getElementById('invStok').value||0});localStorage.setItem('inv',JSON.stringify(inv));document.getElementById('invNama').value='';render();alert('Barang tersimpan!');}
+function saveIur(){let n=document.getElementById('iurNama').value.trim();if(!n)return alert('Isi nama!');iur.unshift({n,nom:document.getElementById('iurNom').value||0});localStorage.setItem('iur',JSON.stringify(iur));document.getElementById('iurNama').value='';render();alert('Iuran tersimpan!');}
+function exportData(){let t='MANAGER APP\nAbsensi:\n'+abs.map(a=>a.d+' - '+a.n+' - '+a.s).join('\n')+'\n\nInventaris:\n'+inv.map(a=>a.n+' - Stok: '+a.s).join('\n');navigator.clipboard.writeText(t).then(()=>alert('Laporan tersalin!'));}
 function render(){
-document.getElementById('totKaryawan').innerText=kar.length;
-let today=new Date().toISOString().slice(0,10);
-let h=abs.filter(a=>a.t==today);
-document.getElementById('totHadir').innerText=h.filter(a=>a.s=='Hadir').length;
-document.getElementById('totIzin').innerText=h.filter(a=>a.s=='Izin'||a.s=='Sakit').length;
-document.getElementById('totAlpa').innerText=h.filter(a=>a.s=='Alpa').length;
-document.getElementById('lapKar').innerText=kar.length;
-document.getElementById('lapAbs').innerText=abs.length;
-document.getElementById('absNama').innerHTML=kar.map(k=>'<option>'+k.n+'</option>').join('')||'<option>Belum ada karyawan</option>';
-document.getElementById('absTgl').value=today;
-document.getElementById('listHariIni').innerHTML=h.map(a=>'<div class="item"><div><b>'+a.n+'</b><div class="small">'+a.note+'</div></div><span class="badge '+(a.s=='Hadir'?'hadir':a.s=='Alpa'?'alpa':'izin')+'">'+a.s+'</span></div>').join('');
-document.getElementById('emptyHariIni').style.display=h.length?'none':'block';
-document.getElementById('listKar').innerHTML=kar.map((k,i)=>'<div class="item"><div><b>'+k.n+'</b><div class="small">'+k.j+' • '+k.hp+'</div></div><button class="del" onclick="delKar('+i+')">Hapus</button></div>').join('')||'Belum ada karyawan.';
-document.getElementById('listAbsen').innerHTML=abs.map((a,i)=>'<div class="item"><div><b>'+a.n+'</b><div class="small">'+a.t+' • '+a.note+'</div></div><div><span class="badge '+(a.s=='Hadir'?'hadir':a.s=='Alpa'?'alpa':'izin')+'">'+a.s+'</span> <button class="del" onclick="delAbs('+i+')">×</button></div></div>').join('')||'Belum ada absensi.';
+document.getElementById('listAbs').innerHTML=abs.map(a=>'<div class="item"><b>'+a.n+'</b><span>'+a.s+' • '+a.d+'</span></div>').join('')||'Belum ada absensi.';
+document.getElementById('listInv').innerHTML=inv.map(a=>'<div class="item"><b>'+a.n+'</b><span>Stok: '+a.s+'</span></div>').join('')||'Belum ada barang.';
+document.getElementById('listIur').innerHTML=iur.map(a=>'<div class="item"><b>'+a.n+'</b><span>Rp '+a.nom+'</span></div>').join('')||'Belum ada iuran.';
+document.getElementById('lapAbs').innerText=abs.length;document.getElementById('lapInv').innerText=inv.length;document.getElementById('statAbs').innerText=abs.length;document.getElementById('statInv').innerText=inv.length;
 }
 render();
 </script>
