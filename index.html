@@ -84,5 +84,6 @@ function back(){openPage('home')}
 function showTab(id,el){document.querySelectorAll('.nav button').forEach(t=>t.classList.remove('active'));if(el)el.classList.add('active');openPage(id)}
 function add(l,i){let v=document.getElementById(i).value.trim();if(!v)return;let d=document.createElement('div');d.style.cssText='background:#fff;border:1px solid #eee;padding:12px;border-radius:12px;display:flex;justify-content:space-between;margin-bottom:8px';d.innerHTML='<span>'+v+'</span><button onclick="this.parentElement.remove()" style="border:none;background:none;color:red">Hapus</button>';document.getElementById(l).appendChild(d);document.getElementById(i).value=''}
 </script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
 </body>
 </html>
